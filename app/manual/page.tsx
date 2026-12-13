@@ -1,8 +1,26 @@
 import './manual.css'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import manualContent from '@/data/manualContent.json'
 import { genPageMetadata } from 'app/seo'
 
 export const metadata = genPageMetadata({ title: '操作说明' })
+
+// 静态导出时只为已同步的安装包显示本站镜像，其余平台使用中文社区直链。
+function resolveHermesDownloads() {
+  const basePath = process.env.BASE_PATH || ''
+  return manualContent.html.replace(
+    /href="\/static\/hermes\/(v[\d.]+\/[\w.-]+)">/g,
+    (_, file: string) => {
+      const path = `/static/hermes/${file}`
+      if (file.endsWith('.txt')) return `href="${basePath}${path}">`
+      if (existsSync(join(process.cwd(), 'public', path))) {
+        return `href="${basePath}${path}">本站镜像 · `
+      }
+      return `href="https://dl-desktop.hermesagent.org.cn/${file}">社区直链 · `
+    }
+  )
+}
 
 export default function ManualPage() {
   return (
@@ -17,7 +35,7 @@ export default function ManualPage() {
       </div>
       {/* 内容来自原 HTML 教程，已剥离其自带样式，统一使用本博客的视觉风格；
           产品 / 操作系统的选项切换基于纯 CSS（radio + :checked），无需客户端脚本 */}
-      <div className="alz-manual" dangerouslySetInnerHTML={{ __html: manualContent.html }} />
+      <div className="alz-manual" dangerouslySetInnerHTML={{ __html: resolveHermesDownloads() }} />
     </div>
   )
 }

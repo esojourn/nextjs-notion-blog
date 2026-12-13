@@ -18,6 +18,10 @@
 public/sitemap.xml
 .vercel
 
+# Large desktop packages restored by scripts/mirror-hermes.mjs
+/public/static/hermes/v*/*
+!/public/static/hermes/v*/*.txt
+
 # production
 /build
 *.xml
