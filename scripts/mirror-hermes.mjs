@@ -1,13 +1,20 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { createReadStream, createWriteStream } from 'node:fs'
-import { readFile, rename, rm } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, rename, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pipeline } from 'node:stream/promises'
 
 const version = 'v0.9.7'
-const directory = join('public/static/hermes', version)
-const checksums = await readFile(join(directory, 'SHA256SUMS.txt'), 'utf8')
-const installers = ['x64-setup.exe', 'aarch64.dmg']
+// Run on the download host: node scripts/mirror-hermes.mjs /var/www/hermes-downloads
+const root = process.argv[2]
+if (!root) throw new Error('Specify the Nginx download root')
+const relativePath = join('static/hermes', version)
+const source = join('public', relativePath)
+const directory = join(root, relativePath)
+const checksums = await readFile(join(source, 'SHA256SUMS.txt'), 'utf8')
+const installers = ['_x64-setup.exe', '_aarch64.dmg']
+
+await mkdir(directory, { recursive: true })
 
 async function checksum(path) {
   const hash = createHash('sha256')
@@ -19,7 +26,6 @@ async function mirror(name, expected) {
   const destination = join(directory, name)
   try {
     if ((await checksum(destination)) === expected) return
-    await rm(destination)
   } catch (error) {
     if (error.code !== 'ENOENT') throw error
   }
@@ -38,14 +44,25 @@ async function mirror(name, expected) {
   }
 }
 
-const downloads = []
-for (const line of checksums.trim().split('\n')) {
-  const [expected, name] = line.split(/\s+/)
-  if (!installers.some((suffix) => name.endsWith(suffix))) continue
-  downloads.push(
-    mirror(name, expected).catch((error) => {
-      console.warn(`${name}: ${error.message}. Using the community download link.`)
-    })
-  )
+const entries = checksums
+  .trim()
+  .split('\n')
+  .map((line) => line.trim().split(/\s+/))
+for (const suffix of installers) {
+  const entry = entries.find(([, name]) => name?.endsWith(suffix))
+  if (!entry || !/^[a-f0-9]{64}$/.test(entry[0]) || !/^[\w.-]+$/.test(entry[1])) {
+    throw new Error(`Missing or invalid checksum entry for ${suffix}`)
+  }
+  await mirror(entry[1], entry[0])
 }
-await Promise.all(downloads)
+
+for (const name of ['SHA256SUMS.txt', 'LICENSE.txt']) {
+  const destination = join(directory, name)
+  const temporary = `${destination}.${randomUUID()}.part`
+  try {
+    await copyFile(join(source, name), temporary)
+    await rename(temporary, destination)
+  } finally {
+    await rm(temporary, { force: true })
+  }
+}

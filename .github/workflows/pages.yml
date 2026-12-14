@@ -34,12 +34,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-nextjs-${{ hashFiles('**/yarn.lock') }}-
       - run: yarn
-      - uses: actions/cache@v4
-        with:
-          path: |
-            public/static/hermes/*/*x64-setup.exe
-            public/static/hermes/*/*aarch64.dmg
-          key: hermes-pages-${{ hashFiles('public/static/hermes/*/SHA256SUMS.txt') }}
       - run: yarn build
         env:
           EXPORT: 1

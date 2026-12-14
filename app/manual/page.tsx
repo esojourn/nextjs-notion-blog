@@ -1,12 +1,9 @@
 import './manual.css'
-import { existsSync } from 'node:fs'
-import { join } from 'node:path'
 import manualContent from '@/data/manualContent.json'
 import { genPageMetadata } from 'app/seo'
 
 export const metadata = genPageMetadata({ title: '操作说明' })
 
-// 静态导出时只为已同步的安装包显示本站镜像，其余平台使用中文社区直链。
 function resolveHermesDownloads() {
   const basePath = process.env.BASE_PATH || ''
   return manualContent.html.replace(
@@ -14,8 +11,8 @@ function resolveHermesDownloads() {
     (_, file: string) => {
       const path = `/static/hermes/${file}`
       if (file.endsWith('.txt')) return `href="${basePath}${path}">`
-      if (existsSync(join(process.cwd(), 'public', path))) {
-        return `href="${basePath}${path}">本站镜像 · `
+      if (file.endsWith('_x64-setup.exe') || file.endsWith('_aarch64.dmg')) {
+        return `href="https://blog.alz-ai.cn${path}">本站镜像 · `
       }
       return `href="https://dl-desktop.hermesagent.org.cn/${file}">社区直链 · `
     }
