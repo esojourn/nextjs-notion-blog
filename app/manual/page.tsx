@@ -12,7 +12,7 @@ function resolveHermesDownloads() {
       const path = `/static/hermes/${file}`
       if (file.endsWith('.txt')) return `href="${basePath}${path}">`
       if (file.endsWith('_x64-setup.exe') || file.endsWith('_aarch64.dmg')) {
-        return `href="https://blog.alz-ai.cn${path}">本站镜像 · `
+        return `href="https://dl.alz-ai.cn${path}">本站镜像 · `
       }
       return `href="https://dl-desktop.hermesagent.org.cn/${file}">社区直链 · `
     }
