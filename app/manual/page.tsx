@@ -1,5 +1,4 @@
 import { genPageMetadata } from 'app/seo'
-import { api } from '@/data/manualContent'
 import { ClaudeCode, Codex } from './Cli'
 import Hermes from './Hermes'
 import './manual.css'
@@ -43,11 +42,7 @@ export default function ManualPage() {
       <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl">
         操作说明
       </h1>
-      <p className="mb-6 mt-3">
-        先选软件和系统，再按步骤接入本站 API。请准备好
-        <a href={`${api}/console/token`}>令牌</a>，并在
-        <a href={`${api}/pricing`}>模型列表</a>核对可用的模型 ID 和分组。
-      </p>
+      <p className="mb-6 mt-3">先选软件和系统，再按步骤接入本站 API。</p>
       <Choices
         name="prod"
         label="选择软件"
@@ -73,21 +68,23 @@ export default function ManualPage() {
         <summary>请求出错时怎么排查？</summary>
         <ul>
           <li>
-            <strong>401 或 403</strong> 核对令牌是否有效、分组和模型权限是否匹配。更换令牌后，请在
-            Hermes 更新服务商的 API Key，或为对应的命令行工具重新运行一键配置。
+            <strong>401 或 403</strong> 检查令牌是否复制完整。更换令牌后，请在 Hermes 更新服务商的
+            API Key，或为对应的命令行工具重新运行一键配置。
           </li>
           <li>
             <strong>404</strong> 检查请求地址是否漏写或重复了 <code>/v1</code>
             ，以及接口格式是否正确。
           </li>
           <li>
-            <strong>找不到模型</strong> 从本站模型列表复制完整
-            ID，保留所有连字符和小数点。确认令牌允许调用该模型。
+            <strong>找不到模型</strong> 核对模型
+            ID，保留所有连字符和小数点。如果仍然报错，请通过微信确认令牌支持哪些模型。
           </li>
         </ul>
       </details>
       <p className="manual-contact">
-        需要帮助可微信联系 alz-ai，请提供软件版本、模型 ID 和报错信息，截图时遮住密钥。
+        如需令牌，请添加微信 <strong>alz-ai</strong>。付款后，我会通过微信把令牌发给你。
+        <br />
+        如需排查问题，请提供软件版本、模型 ID 和报错信息，截图时遮住密钥。
       </p>
     </div>
   )

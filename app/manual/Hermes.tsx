@@ -133,9 +133,7 @@ function Provider({ claude }: { claude: boolean }) {
           <code>{base}</code>
         </dd>
         <dt>API Key</dt>
-        <dd>
-          <a href={`${api}/console/token`}>本站令牌</a>（必填）
-        </dd>
+        <dd>在微信上收到的令牌（必填）</dd>
         <dt>默认模型</dt>
         <dd>
           <code>{claude ? models.opus : models.gpt}</code> 或{' '}
@@ -210,10 +208,7 @@ export default function Hermes() {
       </section>
       <section>
         <h2>新建对话，检查请求和缓存</h2>
-        <p>
-          进入「01 工作台 → 新建对话」，确认输入框下方的模型，发送「只回复 OK」。在
-          <a href={`${api}/console/log`}>使用日志</a>中核对模型和用量。
-        </p>
+        <p>进入「01 工作台 → 新建对话」，确认输入框下方的模型，再发送「只回复 OK」测试连接。</p>
         <p>
           <strong>以前把 Opus 填在 OpenAI 服务商里？</strong> 回到「配置 → 模型」，按上面的 Claude
           配置新建服务商。已有正确的服务商时，选中它并点「使用此模型」。确认请求地址以{' '}

@@ -29,9 +29,8 @@ function OneClickSetup({ claude = false }: { claude?: boolean }) {
         <CodeBlock>{`${claude ? 'python3 -c' : 'node -e'} "$(curl -fsSL ${unix})" ${model}`}</CodeBlock>
       </div>
       <p>
-        看到 <code>ALZ API Key (hidden)</code> 后，粘贴<a href={`${api}/console/token`}>本站令牌</a>
-        并按回车。输入时会隐藏密钥。看到 <code>{claude ? 'Claude Code' : 'Codex'} ready</code>{' '}
-        就配置好了。
+        看到 <code>ALZ API Key (hidden)</code> 后，粘贴在微信上收到的令牌并按回车。
+        输入时会隐藏密钥。看到 <code>{claude ? 'Claude Code' : 'Codex'} ready</code> 就配置好了。
         <strong>以后重开终端可直接启动。</strong>更换令牌时重新运行这条命令即可。
       </p>
       <p>
@@ -156,9 +155,8 @@ claude --version`}</CodeBlock>
         </p>
         <CodeBlock>claude</CodeBlock>
         <p>
-          首次运行按提示选择主题、阅读安全说明。确认项目目录可信后再授权。发送「只回复 OK」，用{' '}
-          <code>/status</code> 检查当前配置，并在<a href={`${api}/console/log`}>使用日志</a>
-          核对模型。
+          首次运行按提示选择主题、阅读安全说明。确认项目目录可信后再授权。输入 <code>/status</code>{' '}
+          核对当前模型，再发送「只回复 OK」测试连接。
         </p>
         <details>
           <summary>仍然连到旧地址或提示登录？</summary>
@@ -221,8 +219,7 @@ env_key = "ALZ_API_KEY"`}</CodeBlock>
           <CodeBlock>codex</CodeBlock>
         </div>
         <p>
-          发送「只回复 OK」。在 <code>/status</code> 查看当前模型，并在
-          <a href={`${api}/console/log`}>使用日志</a>核对请求。
+          输入 <code>/status</code> 核对当前模型，再发送「只回复 OK」测试连接。
         </p>
         <details>
           <summary>找不到密钥、配置未生效或启动失败？</summary>
