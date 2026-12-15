@@ -157,3 +157,17 @@
 .alz-manual .manual-contact {
   @apply pt-2 text-sm text-gray-600 dark:text-gray-400;
 }
+
+.alz-manual .manual-actions {
+  @apply mt-5 grid grid-cols-3 gap-2 sm:gap-4;
+}
+
+.alz-manual .manual-actions a {
+  @apply flex min-h-12 items-center justify-center gap-1.5 rounded-lg bg-primary-600 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-700 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:bg-primary-400 dark:text-gray-950 dark:hover:bg-primary-300 sm:gap-2 sm:text-base;
+}
+
+.alz-manual .manual-actions svg {
+  @apply size-4 shrink-0 fill-none stroke-current stroke-2 sm:size-5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

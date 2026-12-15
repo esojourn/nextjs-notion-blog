@@ -87,10 +87,26 @@ export default function ManualPage() {
         <br />
         如需排查问题，请提供软件版本、模型 ID 和报错信息，截图时遮住密钥。
       </p>
-      <nav aria-label="常用链接" className="flex flex-wrap gap-x-5 text-sm [&>a]:py-2">
-        <Link href="https://log.alz-ai.cn/">用量查询</Link>
-        <Link href="https://cn1.alz-ai.cn/#/leaderboard">模型能力排行</Link>
-        <Link href="https://cn1.alz-ai.cn/#/pricing">模型价格</Link>
+      <nav aria-label="常用链接" className="manual-actions">
+        <Link href="https://log.alz-ai.cn/">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 3v17h18M8 16v-5m5 5V5m5 11V8" />
+          </svg>
+          用量查询
+        </Link>
+        <Link href="https://cn1.alz-ai.cn/#/leaderboard">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v1a5 5 0 0 0 5 5m11-6h4v1a5 5 0 0 1-5 5m-5 4v6m-4 0h8" />
+          </svg>
+          模型排行
+        </Link>
+        <Link href="https://cn1.alz-ai.cn/#/pricing">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 3h9l9 9-9 9-9-9Z" />
+            <circle cx="8" cy="8" r="1.25" />
+          </svg>
+          模型价格
+        </Link>
       </nav>
     </div>
   )
