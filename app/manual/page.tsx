@@ -82,7 +82,7 @@ export default function ManualPage() {
         </ul>
       </details>
       <p className="manual-contact">
-        如需令牌，请添加微信 <strong>alz-ai</strong>。付款后，我会通过微信把令牌发给你。
+        请添加微信 <strong>alz-ai</strong> 获取令牌。
         <br />
         如需排查问题，请提供软件版本、模型 ID 和报错信息，截图时遮住密钥。
       </p>
