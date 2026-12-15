@@ -8,8 +8,8 @@ interface Project {
 const projectsData: Project[] = [
   {
     title: '操作说明',
-    description: `Claude Code 使用教程。涵盖 Windows / macOS 的安装、配置与常见问题,
-    按平台选择对应步骤,分步图文指引。`,
+    description:
+      'Hermes Agent、Claude Code 和 OpenAI Codex 使用教程，涵盖 Windows、macOS 和 Linux / WSL 的安装、模型配置与常见问题。',
     imgSrc: '/static/images/cover5.png',
     href: '/manual',
   },
