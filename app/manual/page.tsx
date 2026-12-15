@@ -1,4 +1,5 @@
 import { genPageMetadata } from 'app/seo'
+import Link from '@/components/Link'
 import { ClaudeCode, Codex } from './Cli'
 import Hermes from './Hermes'
 import './manual.css'
@@ -86,6 +87,11 @@ export default function ManualPage() {
         <br />
         如需排查问题，请提供软件版本、模型 ID 和报错信息，截图时遮住密钥。
       </p>
+      <nav aria-label="常用链接" className="flex flex-wrap gap-x-5 text-sm [&>a]:py-2">
+        <Link href="https://log.alz-ai.cn/">用量查询</Link>
+        <Link href="https://cn1.alz-ai.cn/#/leaderboard">模型能力排行</Link>
+        <Link href="https://cn1.alz-ai.cn/#/pricing">模型价格</Link>
+      </nav>
     </div>
   )
 }
