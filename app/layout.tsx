@@ -89,13 +89,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <link
         rel="mask-icon"
         href={`${basePath}/static/favicons/safari-pinned-tab.svg`}
-        color="#cd571b"
+        color="#1d93ab"
       />
-      <meta name="msapplication-TileColor" content="#cd571b" />
-      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
-      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#100d0b" />
+      <meta name="msapplication-TileColor" content="#1d93ab" />
+      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
+      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151515" />
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
-      <body className="bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white">
+      <body className="bg-gray-50 pl-[calc(100vw-100%)] text-gray-800 antialiased dark:bg-gray-950 dark:text-gray-300">
         <ThemeProviders>
           <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
           <SectionContainer>

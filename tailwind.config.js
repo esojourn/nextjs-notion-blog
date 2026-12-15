@@ -1,54 +1,61 @@
 // @ts-check
 const { fontFamily } = require('tailwindcss/defaultTheme')
 
-/**
- * 站点配色方案
- * ------------------------------------------------------------------
- * primary — 赤陶橙（主色，500 = #cd571b）：链接、按钮、强调、焦点态
- * accent  — 深青（辅色，主色的近似互补）：行内代码、次级强调，用量克制
- * gray    — 暖中性灰（色相与主色同源，低饱和）：背景、正文、边框
- * ------------------------------------------------------------------
- */
+// 与 cn1 的 --primary (500) 和浅色 / 深色 --second (50 / 950) 保持一致。
+// 小字号文字在浅色背景上用 600，在深色背景上用 400。
 const primary = {
-  50: '#fef6ee',
-  100: '#fce9d6',
-  200: '#f8cdaa',
-  300: '#f1a874',
-  400: '#e87c3d',
-  500: '#cd571b',
-  600: '#b54612',
-  700: '#95370f',
-  800: '#772d10',
-  900: '#5e2612',
-  950: '#341206',
-}
-
-const accent = {
-  50: '#f0f9f9',
-  100: '#daf1f0',
-  200: '#b3e0de',
-  300: '#84c8c4',
-  400: '#47aeac',
-  500: '#2a9192',
-  600: '#1d777c',
-  700: '#195f64',
-  800: '#174a4f',
-  900: '#173c40',
-  950: '#0a2327',
+  50: '#e7f8ff',
+  100: '#cef1f9',
+  200: '#a3e4f0',
+  300: '#71d0e3',
+  400: '#38b1ca',
+  500: '#1d93ab',
+  600: '#137489',
+  700: '#105c6d',
+  800: '#104a58',
+  900: '#163a43',
+  950: '#1b262a',
 }
 
 const gray = {
-  50: '#fbfaf8',
-  100: '#f7f5f2',
-  200: '#ede7e3',
-  300: '#dad3cd',
-  400: '#aca19a',
-  500: '#7a6e66',
-  600: '#655a53',
-  700: '#4c433e',
-  800: '#332d28',
-  900: '#201b18',
-  950: '#100d0b',
+  50: '#fafafa',
+  100: '#f3f3f3',
+  200: '#dedede',
+  300: '#bbbbbb',
+  400: '#a0a0a0',
+  500: '#686868',
+  600: '#555555',
+  700: '#494949',
+  800: '#303030',
+  900: '#1e1e1e',
+  950: '#151515',
+}
+
+// Typography 默认使用内置灰阶，文章内容需要显式跟随站点配色。
+function proseColors(dark) {
+  const body = dark ? gray[300] : gray[800]
+  const heading = dark ? gray[100] : gray[900]
+  const muted = dark ? gray[400] : gray[500]
+  const border = dark ? gray[700] : gray[200]
+
+  return {
+    '--tw-prose-body': body,
+    '--tw-prose-headings': heading,
+    '--tw-prose-bold': heading,
+    '--tw-prose-links': dark ? primary[400] : primary[600],
+    '--tw-prose-code': dark ? primary[300] : primary[700],
+    '--tw-prose-quotes': body,
+    '--tw-prose-quote-borders': primary[500],
+    '--tw-prose-bullets': primary[500],
+    '--tw-prose-counters': muted,
+    '--tw-prose-captions': muted,
+    '--tw-prose-hr': border,
+    '--tw-prose-th-borders': border,
+    '--tw-prose-td-borders': border,
+    '--tw-prose-pre-bg': gray[900],
+    '--tw-prose-pre-code': gray[100],
+    'a:hover': { color: dark ? primary[300] : primary[700] },
+  }
 }
 
 /** @type {import("tailwindcss/types").Config } */
@@ -75,7 +82,6 @@ module.exports = {
       },
       colors: {
         primary,
-        accent,
         gray,
       },
       zIndex: {
@@ -86,13 +92,7 @@ module.exports = {
       typography: ({ theme }) => ({
         DEFAULT: {
           css: {
-            a: {
-              color: theme('colors.primary.500'),
-              '&:hover': {
-                color: `${theme('colors.primary.600')}`,
-              },
-              code: { color: theme('colors.primary.600') },
-            },
+            ...proseColors(false),
             'h1,h2': {
               fontWeight: '700',
               letterSpacing: theme('letterSpacing.tight'),
@@ -100,33 +100,10 @@ module.exports = {
             h3: {
               fontWeight: '600',
             },
-            code: {
-              color: theme('colors.accent.600'),
-            },
-            blockquote: {
-              borderLeftColor: theme('colors.primary.300'),
-            },
           },
         },
         invert: {
-          css: {
-            a: {
-              color: theme('colors.primary.400'),
-              '&:hover': {
-                color: `${theme('colors.primary.300')}`,
-              },
-              code: { color: theme('colors.primary.300') },
-            },
-            'h1,h2,h3,h4,h5,h6': {
-              color: theme('colors.gray.100'),
-            },
-            code: {
-              color: theme('colors.accent.300'),
-            },
-            blockquote: {
-              borderLeftColor: theme('colors.primary.700'),
-            },
-          },
+          css: proseColors(true),
         },
       }),
     },

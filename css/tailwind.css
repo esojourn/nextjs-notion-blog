@@ -2,6 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :focus-visible {
+    @apply outline-primary-500;
+  }
+}
+
+@layer components {
+  .link-primary {
+    @apply text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300;
+  }
+}
+
+/* Pliny 搜索框的焦点和结果文字。 */
+input[aria-controls='kbar-listbox'] {
+  @apply placeholder-gray-500 focus:border-primary-500 focus:ring-primary-500 dark:placeholder-gray-400;
+}
+
+#kbar-listbox .text-primary-600 {
+  @apply dark:text-primary-400;
+}
+
+html:not(.dark) #kbar-listbox .text-gray-400 {
+  @apply text-gray-500;
+}
+
+#kbar-listbox [aria-selected='true'] .text-gray-200 {
+  @apply text-gray-100;
+}
+
 .task-list-item::before {
   @apply hidden;
 }

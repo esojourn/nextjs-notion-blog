@@ -56,7 +56,7 @@ export default function Home({ posts }) {
                       <div className="text-base font-medium leading-6">
                         <Link
                           href={`/blog/${slug}`}
-                          className="text-primary-500 hover:text-primary-600 dark:text-primary-400 dark:hover:text-primary-300"
+                          className="link-primary"
                           aria-label={`Read more: "${title}"`}
                         >
                           点击进入 &rarr;
@@ -72,11 +72,7 @@ export default function Home({ posts }) {
       </div>
       {posts.length > MAX_DISPLAY && (
         <div className="flex justify-end text-base font-medium leading-6">
-          <Link
-            href="/blog"
-            className="text-primary-500 hover:text-primary-600 dark:text-primary-400 dark:hover:text-primary-300"
-            aria-label="All posts"
-          >
+          <Link href="/blog" className="link-primary" aria-label="All posts">
             All Posts &rarr;
           </Link>
         </div>
