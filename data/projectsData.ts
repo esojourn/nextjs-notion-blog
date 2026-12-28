@@ -9,7 +9,7 @@ const projectsData: Project[] = [
   {
     title: '操作说明',
     description:
-      'Hermes Agent、Claude Code 和 OpenAI Codex 使用教程，涵盖 Windows、macOS 和 Linux / WSL 的安装、模型配置与常见问题。',
+      'Hermes Agent、DeepSeek Harness、Claude Code 和 OpenAI Codex 使用教程，涵盖 Windows、macOS 和 Linux / WSL 的安装、模型配置与常见问题。',
     imgSrc: '/static/images/cover5.png',
     href: '/manual',
   },

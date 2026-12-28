@@ -1,10 +1,12 @@
 import { genPageMetadata } from 'app/seo'
 import Link from '@/components/Link'
 import { ClaudeCode, Codex } from './Cli'
+import DeepSeekHarness from './DeepSeekHarness'
 import Hermes from './Hermes'
 import './manual.css'
 
-const description = 'Hermes Agent、Claude Code 和 OpenAI Codex 的安装、模型配置与请求验证。'
+const description =
+  'Hermes Agent、DeepSeek Harness、Claude Code 和 OpenAI Codex 的安装、模型配置与请求验证。'
 export const metadata = genPageMetadata({ title: '操作说明', description })
 
 function Choices({
@@ -47,7 +49,12 @@ export default function ManualPage() {
       <Choices
         name="prod"
         label="选择软件"
-        options={{ hermes: 'Hermes Agent', cc: 'Claude Code', codex: 'OpenAI Codex' }}
+        options={{
+          hermes: 'Hermes Agent',
+          dsh: 'DeepSeek Harness',
+          cc: 'Claude Code',
+          codex: 'OpenAI Codex',
+        }}
       />
       <Choices
         name="sys"
@@ -57,6 +64,9 @@ export default function ManualPage() {
 
       <article className="manual-hermes" aria-label="Hermes Agent">
         <Hermes />
+      </article>
+      <article className="manual-dsh" aria-label="DeepSeek Harness">
+        <DeepSeekHarness />
       </article>
       <article className="manual-cc" aria-label="Claude Code">
         <ClaudeCode />
@@ -69,8 +79,8 @@ export default function ManualPage() {
         <summary>请求出错时怎么排查？</summary>
         <ul>
           <li>
-            <strong>401 或 403</strong> 检查令牌是否复制完整。更换令牌后，请在 Hermes 更新服务商的
-            API Key，或为对应的命令行工具重新运行一键配置。
+            <strong>401 或 403</strong> 检查令牌是否复制完整。更换令牌后，请在 Hermes 或 DeepSeek
+            Harness 中编辑对应服务商并更新密钥，或为对应的命令行工具重新运行一键配置。
           </li>
           <li>
             <strong>404</strong> 检查请求地址是否漏写或重复了 <code>/v1</code>

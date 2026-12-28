@@ -1,4 +1,4 @@
-// 本站模型 ID 可在 /api/pricing 核对。更新示例时也检查 Hermes 的表单截图。
+// 本站模型 ID 可在 /api/pricing 核对。更新示例时也检查 Hermes 和 DeepSeek Harness 的截图。
 export const api = 'https://api.alz-ai.cn'
 export const models = {
   opus: 'claude-opus-5-5',

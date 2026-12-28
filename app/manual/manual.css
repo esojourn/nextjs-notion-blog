@@ -1,7 +1,8 @@
 /* 保留原生单选框的键盘操作与无脚本切换。 */
-.alz-manual:has(#r-hermes:checked) :is(.manual-cc, .manual-codex),
-.alz-manual:has(#r-cc:checked) :is(.manual-hermes, .manual-codex),
-.alz-manual:has(#r-codex:checked) :is(.manual-hermes, .manual-cc),
+.alz-manual:has(#r-hermes:checked) > article:not(.manual-hermes),
+.alz-manual:has(#r-dsh:checked) > article:not(.manual-dsh),
+.alz-manual:has(#r-cc:checked) > article:not(.manual-cc),
+.alz-manual:has(#r-codex:checked) > article:not(.manual-codex),
 .alz-manual:has(#r-win:checked) :is(.mac, .linux, .unix),
 .alz-manual:has(#r-mac:checked) :is(.win, .linux),
 .alz-manual:has(#r-linux:checked) :is(.win, .mac) {
@@ -23,6 +24,10 @@
 
 .alz-manual .manual-options {
   @apply grid grid-cols-3 gap-1 rounded-xl bg-white p-1 ring-1 ring-gray-200 dark:bg-gray-900 dark:ring-gray-700;
+}
+
+.alz-manual .manual-options:has(input[name='prod']) {
+  @apply grid-cols-2 md:grid-cols-4;
 }
 
 .alz-manual label span {
