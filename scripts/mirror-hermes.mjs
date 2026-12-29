@@ -4,15 +4,20 @@ import { copyFile, mkdir, readFile, rename, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pipeline } from 'node:stream/promises'
 
-const version = 'v0.9.7'
 // Run on the download host: node scripts/mirror-hermes.mjs /var/www/hermes-downloads
 const root = process.argv[2]
 if (!root) throw new Error('Specify the Nginx download root')
-const relativePath = join('static/hermes', version)
-const source = join('public', relativePath)
+const { version, assets, windowsBundle, windowsBytes } = JSON.parse(
+  await readFile(new URL('../app/manual/hermesRelease.json', import.meta.url), 'utf8')
+)
+const relativePath = join('static/hermes', `v${version}`)
+const source = new URL(`../public/static/hermes/v${version}/`, import.meta.url)
 const directory = join(root, relativePath)
-const checksums = await readFile(join(source, 'SHA256SUMS.txt'), 'utf8')
-const installers = ['_x64-setup.exe', '_aarch64.dmg']
+const checksums = await readFile(new URL('SHA256SUMS.txt', source), 'utf8')
+const [expected, filename] = checksums.trim().split(/\s+/)
+if (filename !== windowsBundle || !/^[a-f0-9]{64}$/.test(expected)) {
+  throw new Error(`Missing or invalid checksum for ${windowsBundle}`)
+}
 
 await mkdir(directory, { recursive: true })
 
@@ -32,9 +37,12 @@ async function mirror(name, expected) {
 
   const temporary = `${destination}.${randomUUID()}.part`
   try {
-    const url = `https://dl-desktop.hermesagent.org.cn/${version}/${name}`
-    const response = await fetch(url, { signal: AbortSignal.timeout(300_000) })
+    // The universal MSIX bundle includes both x64 and ARM64 and is over 3 GB.
+    const response = await fetch(`${assets}/${name}`, { signal: AbortSignal.timeout(3_600_000) })
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    if (Number(response.headers.get('content-length')) !== windowsBytes) {
+      throw new Error(`Unexpected size for ${name}`)
+    }
     await pipeline(response.body, createWriteStream(temporary))
     if ((await checksum(temporary)) !== expected) throw new Error('SHA-256 mismatch')
     await rename(temporary, destination)
@@ -44,23 +52,13 @@ async function mirror(name, expected) {
   }
 }
 
-const entries = checksums
-  .trim()
-  .split('\n')
-  .map((line) => line.trim().split(/\s+/))
-for (const suffix of installers) {
-  const entry = entries.find(([, name]) => name?.endsWith(suffix))
-  if (!entry || !/^[a-f0-9]{64}$/.test(entry[0]) || !/^[\w.-]+$/.test(entry[1])) {
-    throw new Error(`Missing or invalid checksum entry for ${suffix}`)
-  }
-  await mirror(entry[1], entry[0])
-}
+await mirror(windowsBundle, expected)
 
 for (const name of ['SHA256SUMS.txt', 'LICENSE.txt']) {
   const destination = join(directory, name)
   const temporary = `${destination}.${randomUUID()}.part`
   try {
-    await copyFile(join(source, name), temporary)
+    await copyFile(new URL(name, source), temporary)
     await rename(temporary, destination)
   } finally {
     await rm(temporary, { force: true })

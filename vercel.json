@@ -1,7 +1,7 @@
 {
   "redirects": [
     {
-      "source": "/static/hermes/:version(v[0-9.]+)/:name([\\w.-]+_x64-setup\\.exe|[\\w.-]+_aarch64\\.dmg)",
+      "source": "/static/hermes/:version(v[0-9.]+)/:name([\\w.-]+_x64-setup\\.exe|[\\w.-]+_aarch64\\.dmg|HermesBundled-[\\d.]+-win\\.msixbundle)",
       "destination": "https://dl.alz-ai.cn/static/hermes/:version/:name",
       "permanent": false
     }
